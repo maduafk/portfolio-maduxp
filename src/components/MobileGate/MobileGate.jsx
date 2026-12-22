@@ -5,14 +5,17 @@ export function ModeChooser({ onChoose }) {
     <div className={styles.overlay}>
       <div className={styles.window} role="dialog" aria-labelledby="mode-title">
         <div className={styles.icon} aria-hidden="true">🖥️</div>
-        <h2 id="mode-title" className={styles.title}>Oi! Antes de começar</h2>
+        <h2 id="mode-title" className={styles.title}>Oi! Que bom que você veio</h2>
         <p className={styles.text}>
           Este portfólio é um Windows XP rodando no navegador: liga na BIOS,
-          faz login e abre janelas. Ele foi feito para computador.
+          faz login e abre janelas. Ele foi feito para ser visto no computador.
         </p>
         <p className={styles.text}>
-          No celular as janelas ficam apertadas, então fiz também um celular
-          antigo de flip, de abrir e fechar, com teclinhas e jogo da cobrinha.
+          Se você quer me conhecer e está no celular, fiz uma versão de celular
+          antigo de flip, com meu currículo, meus projetos e até a cobrinha.
+        </p>
+        <p className={styles.hint}>
+          Mas depois, se puder, dá uma olhada no PC. É lá que a experiência fica completa. 💻
         </p>
 
         <div className={styles.choices}>
