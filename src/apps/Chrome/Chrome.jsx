@@ -17,7 +17,7 @@ function RetroSite() {
     <div className={styles.retroSite}>
       <div className={styles.retroHeader}>
         <h1 className={styles.retroTitle}>★ Maria Eduarda Viana ★</h1>
-        <p className={styles.retroSubtitle}>Engenheira de Software Júnior · maduviana.com.br</p>
+        <p className={styles.retroSubtitle}>Engenheira de Software · Java, Angular e React · maduviana.com.br</p>
         <div className={styles.retroBadges}>
           <span className={styles.badge}>★★★★★</span>
           <span className={styles.badge}>TOP DEVELOPER</span>
@@ -49,8 +49,8 @@ function RetroSite() {
               <div>
                 <h2>Bem-vindo ao meu site!</h2>
                 <p>
-                  Oii! Sou a <strong>Maria Eduarda</strong>, Engenheira de Software Júnior.
-                  Cursando Eng. de Software na Faculdade Alfredo Nasser (conclusão em dez/2026).
+                  Oii! Sou a <strong>Maria Eduarda</strong>, Engenheira de Software.
+                  Formada em Eng. de Software pela UNIFAN em 2026.
                   Apaixonada por tecnologia, games e café!
                 </p>
               </div>
@@ -60,7 +60,7 @@ function RetroSite() {
           <div className={styles.retroSectionBox} id="chrome-retro-tech">
             <h3 className={styles.sectionTitle}>&gt;&gt; PRINCIPAIS TECNOLOGIAS</h3>
             <div className={styles.techBadges}>
-              {['Java', 'Spring Boot', 'Angular', 'APIs REST', 'JavaScript', 'React', 'TypeScript', 'Node.js', 'SQL', 'PostgreSQL', 'Docker', 'Git', 'JUnit'].map(t => (
+              {['Java', 'Spring Boot', 'Angular', 'React', 'APIs REST', 'Microsserviços', 'Kafka', 'RabbitMQ', 'TypeScript', 'Node.js', 'PostgreSQL', 'Oracle', 'Redis', 'Docker', 'JUnit', 'Git'].map(t => (
                 <span key={t} className={styles.techBadge}>{t}</span>
               ))}
             </div>
@@ -69,17 +69,25 @@ function RetroSite() {
           <div className={styles.retroSectionBox} id="chrome-retro-sobre">
             <h3 className={styles.sectionTitle}>&gt;&gt; SOBRE MIM</h3>
             <p className={styles.retroText}>
-              Engenheira de Software Júnior com experiência em sistemas em produção, APIs REST,
-              Angular, PostgreSQL e Oracle. Estágio na Avalara concluído em maio de 2026
-              e na Oobj em dezembro de 2024. Cursando Engenharia de Software na Faculdade
-              Alfredo Nasser, com conclusão prevista para dezembro de 2026. Disponível para
-              vaga júnior. Inglês intermediário-avançado.
+              Engenheira de Software formada em 2026 pela UNIFAN, com quase 2 anos de estágio
+              em desenvolvimento na OOBJ e na Avalara: back-end com Java e Spring Boot, front-end
+              com Angular, em sistemas fiscais que processam milhões de documentos por dia.
+              APIs REST, microsserviços, Kafka, RabbitMQ, Oracle e PostgreSQL. Nos projetos,
+              React, TypeScript, Node.js, Kotlin e ASP.NET Core. Inglês intermediário-avançado.
+              Disponibilidade imediata.
             </p>
           </div>
 
           <div className={styles.retroSectionBox} id="chrome-retro-projetos">
             <h3 className={styles.sectionTitle}>&gt;&gt; PROJETOS</h3>
             <div className={styles.projectList}>
+              <div className={styles.projectItem}>
+                <span className={styles.projectIcon}>[*]</span>
+                <div>
+                  <strong>Compensa</strong>
+                  <p>Java 17, Spring Boot, RabbitMQ, Angular e Docker</p>
+                </div>
+              </div>
               <div className={styles.projectItem}>
                 <span className={styles.projectIcon}>[*]</span>
                 <div>
@@ -90,15 +98,22 @@ function RetroSite() {
               <div className={styles.projectItem}>
                 <span className={styles.projectIcon}>[*]</span>
                 <div>
-                  <strong>API REST - Java</strong>
-                  <p>Spring Boot, autenticação, CRUD, SQL</p>
+                  <strong>API de Produtos e Usuários</strong>
+                  <p>Node.js, TypeScript, Express e MySQL</p>
                 </div>
               </div>
               <div className={styles.projectItem}>
                 <span className={styles.projectIcon}>[*]</span>
                 <div>
-                  <strong>API REST - TypeScript</strong>
-                  <p>Node.js, Express, PostgreSQL</p>
+                  <strong>Ivalid (TCC)</strong>
+                  <p>ASP.NET Core, PostgreSQL e Flutter</p>
+                </div>
+              </div>
+              <div className={styles.projectItem}>
+                <span className={styles.projectIcon}>[*]</span>
+                <div>
+                  <strong>FacoolApp</strong>
+                  <p>Kotlin, Jetpack Compose e Firebase</p>
                 </div>
               </div>
             </div>
@@ -187,8 +202,8 @@ function OrkutPage() {
               <tr><td className={styles.orkutLabel}>sobre mim:</td><td>dev por profissão, gamer nas horas vagas. gosto de café, joguinho e ficar até tarde na internet sem motivo nenhum.</td></tr>
               <tr><td className={styles.orkutLabel}>humor:</td><td>aleatória, memes e kkkkk</td></tr>
               <tr><td className={styles.orkutLabel}>paixões:</td><td>café, código, jogos, música</td></tr>
-              <tr><td className={styles.orkutLabel}>profissão:</td><td>engenheira de software júnior</td></tr>
-              <tr><td className={styles.orkutLabel}>estuda em:</td><td>Faculdade Alfredo Nasser - Eng. Software</td></tr>
+              <tr><td className={styles.orkutLabel}>profissão:</td><td>engenheira de software</td></tr>
+              <tr><td className={styles.orkutLabel}>estudou em:</td><td>UNIFAN - Eng. Software (formada em 2026)</td></tr>
               <tr><td className={styles.orkutLabel}>moda:</td><td>casual, moletom e tênis</td></tr>
               <tr><td className={styles.orkutLabel}>esportes:</td><td>nenhum (só assisto)</td></tr>
               <tr><td className={styles.orkutLabel}>atividades:</td><td>programar, jogar, assistir série, fotografia urbana, fazer listas</td></tr>

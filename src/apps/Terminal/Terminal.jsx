@@ -1,5 +1,38 @@
 import { useState, useRef, useEffect } from 'react';
 import styles from './Terminal.module.css';
+import { profile, experience, projects, education, period } from '../../data/resume';
+import { skillCategories } from '../../data/skills';
+
+function boxed(title, rows) {
+  const width = Math.max(title.length, ...rows.map((r) => r.length)) + 4;
+  const line = (text) => `║  ${text.padEnd(width - 2)}║`;
+  return [
+    '',
+    `╔${'═'.repeat(width)}╗`,
+    line(title),
+    `╠${'═'.repeat(width)}╣`,
+    ...rows.map(line),
+    `╚${'═'.repeat(width)}╝`,
+  ].join('\n');
+}
+
+function bar(level) {
+  const filled = Math.round(level / 10);
+  return '█'.repeat(filled) + '░'.repeat(10 - filled);
+}
+
+function projectDetails(n) {
+  const p = projects[n - 1];
+  const title = `[Projeto ${n}] ${p.name}${p.note ? ` (${p.note})` : ''}`;
+  return [
+    '',
+    title,
+    '━'.repeat(title.length),
+    `Stack:     ${p.stack}`,
+    `Descrição: ${p.text}`,
+    p.link ? `Link:      ${p.link}` : null,
+  ].filter(Boolean).join('\n');
+}
 
 const COMMANDS = {
   help: () => `
@@ -16,49 +49,35 @@ Comandos disponíveis:
   echo [msg]  - Repete a mensagem
   ver         - Versão do sistema`,
 
-  about: () => `
-╔═══════════════════════════════════════════╗
-║           SOBRE MIM                       ║
-╠═══════════════════════════════════════════╣
-║  Nome:      Maria Eduarda Silva Viana     ║
-║  Nick:      madugamer0412                 ║
-║  Cargo:     Engenheira de Software Júnior ║
-║  Local:     Goiânia - GO, Brasil          ║
-║  Formação:  Eng. Software (dez/2026)      ║
-║  Faculdade: Faculdade Alfredo Nasser        ║
-║  Idiomas:   PT (nativo), EN (int-avanç.)  ║
-╚═══════════════════════════════════════════╝`,
+  about: () => boxed('SOBRE MIM', [
+    `Nome:      ${profile.name}`,
+    'Nick:      madugamer0412',
+    `Cargo:     ${profile.role}`,
+    `Foco:      ${profile.headline}`,
+    `Local:     ${profile.city}, Brasil`,
+    `Formação:  Eng. de Software (${education.period})`,
+    'Faculdade: UNIFAN',
+    'Idiomas:   PT (nativo), EN (int-avanç.)',
+  ]),
 
-  skills: () => `
-[HABILIDADES TÉCNICAS]
-━━━━━━━━━━━━━━━━━━━━━
-Backend:   Java        ████████░░ 80%
-           Spring Boot ███████░░░ 70%
-           APIs REST   ████████░░ 85%
-           Node.js     ██████░░░░ 65%
-           TypeScript  ██████░░░░ 60%
-Frontend:  JavaScript  ███████░░░ 75%
-           Angular     ██████░░░░ 65%
-           React       ██████░░░░ 65%
-           HTML/CSS    ████████░░ 80%
-Banco:     SQL         ████████░░ 80%
-           PostgreSQL  ███████░░░ 78%
-           Oracle      ██████░░░░ 65%
-DevOps:    Git         ████████░░ 85%
-           Docker      ██████░░░░ 65%
-           Jira        ██████░░░░ 60%
-IA:        Cursor      ████████░░ 85%`,
+  skills: () => [
+    '',
+    '[HABILIDADES TÉCNICAS]',
+    '━━━━━━━━━━━━━━━━━━━━━━',
+    ...skillCategories.flatMap((cat) => [
+      `${cat.category}:`,
+      ...cat.skills.map((sk) => `  ${sk.name.padEnd(22)}${bar(sk.level)} ${sk.level}%`),
+    ]),
+  ].join('\n'),
 
-  projects: () => `
-[PROJETOS]
-━━━━━━━━━
-1. Portfolio Madu           - React / Vite (este!)
-2. API REST - Java         - Spring Boot / SQL
-3. API - TypeScript        - Node.js / PostgreSQL
-4. Avalara                 - estágio encerrado em 05/2026
-5. Oobj                    - estágio encerrado em 12/2024
-
-Use "start [número]" para mais detalhes.`,
+  projects: () => [
+    '',
+    '[PROJETOS]',
+    '━━━━━━━━━━',
+    ...projects.flatMap((p, i) => [`${i + 1}. ${p.name}`, `   ${p.stack}`]),
+    '',
+    'Use "start [número]" para mais detalhes.',
+  ].join('\n'),
 
   contact: () => `
 [CONTATO]
@@ -77,70 +96,23 @@ Fique à vontade para entrar em contato! :)`,
 GitHub:   https://github.com/maduafk
 LinkedIn: https://www.linkedin.com/in/madu-viana/`,
 
-  exp: () => `
-[EXPERIÊNCIA PROFISSIONAL]
-━━━━━━━━━━━━━━━━━━━━━━━━━
-
-> Avalara | Remoto (12/2024 - 05/2026) — concluído
-  Estágio em Engenharia de Software
-  • Sistemas em produção, bugs críticos e melhorias
-  • APIs REST e interfaces com Angular e JavaScript
-  • Testes unitários, Docker e Jira
-
-> Oobj | Remoto (07/2024 - 12/2024) — concluído
-  Estágio em Engenharia de Software
-  • Sistemas fiscais (NFe, NFCe, CT-e, MDFe)
-  • APIs REST, PostgreSQL, Oracle e Docker
-
-> SIGEP | Presencial (01/2024 - 07/2024) — concluído
-  Estágio em Infraestrutura de TI
-  • Servidores, redes, backup e banco de dados
-  • Monitoramento de segurança`,
+  exp: () => [
+    '',
+    '[EXPERIÊNCIA PROFISSIONAL]',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    ...experience.flatMap((job) => [
+      '',
+      `> ${job.company}${job.note ? ` (${job.note})` : ''} | ${job.place} (${period(job)})`,
+      `  ${job.role}`,
+      ...job.short.map((item) => `  • ${item}`),
+    ]),
+  ].join('\n'),
 
   date: () => `Data: ${new Date().toLocaleDateString('pt-BR')} | Hora: ${new Date().toLocaleTimeString('pt-BR')}`,
 
   ver: () => `
 MaduOS [Versão XP.2026]
 (c) 2026 Maria Eduarda Silva Viana. Todos os direitos reservados.`,
-};
-
-const PROJECT_DETAILS = {
-  1: `
-[Projeto 1] Portfolio Madu
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Stack:     React 19, Vite 8, xp.css
-Descrição: Portfolio temático Windows XP com BIOS, boot,
-           login, desktop e apps interativos.
-Destaque:  UI 100% fiel ao Windows XP original.
-GitHub:    github.com/maduafk`,
-  2: `
-[Projeto 2] API REST - Java
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Stack:     Java, Spring Boot, SQL
-Descrição: API RESTful com autenticação, CRUD completo
-           e conexão com banco de dados.
-Destaque:  Projeto acadêmico.`,
-  3: `
-[Projeto 3] API - TypeScript
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Stack:     Node.js, TypeScript, PostgreSQL
-Descrição: Backend com rotas, validações, controllers
-           e persistência de dados.
-Destaque:  Projeto acadêmico.`,
-  4: `
-[Projeto 4] Avalara
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Stack:     Java, Angular, JavaScript, Docker, Jira
-Descrição: APIs REST, interfaces web e correção de
-           bugs em sistemas em produção.
-Obs:       Estágio concluído em mai/2026. Código privado.`,
-  5: `
-[Projeto 5] Oobj
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Stack:     Java, PostgreSQL, Oracle, Docker
-Descrição: Sistemas fiscais (NFe, NFCe, CT-e, MDFe),
-           APIs REST e queries em produção.
-Obs:       Estágio concluído em dez/2024. Código privado.`,
 };
 
 export default function Terminal() {
@@ -184,16 +156,16 @@ export default function Terminal() {
         return;
       }
       const n = parseInt(arg, 10);
-      if (Number.isNaN(n) || n < 1 || n > 5) {
+      if (Number.isNaN(n) || n < 1 || n > projects.length) {
         setHistory(prev => [
           ...prev,
           `C:\\>${cmd}`,
-          'Número inválido. Use um projeto de 1 a 5.',
+          `Número inválido. Use um projeto de 1 a ${projects.length}.`,
           '',
         ]);
         return;
       }
-      setHistory(prev => [...prev, `C:\\>${cmd}`, PROJECT_DETAILS[n], '']);
+      setHistory(prev => [...prev, `C:\\>${cmd}`, projectDetails(n), '']);
       return;
     }
 

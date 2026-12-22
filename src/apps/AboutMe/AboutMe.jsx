@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import styles from './AboutMe.module.css';
+import { profile, experience, education, english, certifications, period } from '../../data/resume';
 
 const TABS = [
   { id: 'general', label: 'Geral', panelId: 'tab-general' },
@@ -56,34 +57,30 @@ export default function AboutMe() {
               />
               <div className={styles.brand}>
                 <small>Maria Eduarda Silva Viana</small>
-                <span className={styles.winLabel}>Eng. Software<em> Jr</em></span>
-                <small>Engenharia de Software</small>
+                <span className={styles.winLabel}>Eng. Software<em> 2026</em></span>
+                <small>{profile.headline}</small>
               </div>
             </div>
             <hr />
             <div className={styles.info}>
               <p><strong>Maria Eduarda Silva Viana</strong></p>
-              <p>Engenheira de Software Júnior</p>
+              <p>{profile.role}</p>
               <br />
-              <p>Portfolio v1.1 — madugamer0412</p>
-              <p>Build 2026.10.03</p>
+              <p>Portfolio v1.2 — madugamer0412</p>
+              <p>Build 2026.12.22</p>
             </div>
           </div>
 
           <fieldset>
             <legend>Sobre Mim</legend>
-            <p style={{marginBottom: 8}}>
-              Engenheira de Software Júnior com experiência em sistemas em produção, APIs REST,
-              correção de bugs e bancos relacionais. Java e Spring Boot em projetos, testes
-              unitários, Docker e integração de serviços. Disponível para vaga júnior.
-            </p>
+            <p style={{marginBottom: 8}}>{profile.summary}</p>
             <div className="field-row">
               <label style={{width: 90}}>Localização:</label>
               <span>Goiânia - GO, Brasil</span>
             </div>
             <div className="field-row">
               <label style={{width: 90}}>Formação:</label>
-              <span>Eng. de Software — Faculdade Alfredo Nasser (2023 – dez/2026)</span>
+              <span>Eng. de Software, UNIFAN ({education.period})</span>
             </div>
             <div className="field-row">
               <label style={{width: 90}}>E-mail:</label>
@@ -99,7 +96,7 @@ export default function AboutMe() {
             </div>
             <div className="field-row">
               <label style={{width: 90}}>Idiomas:</label>
-              <span>Português (nativo), Inglês intermediário-avançado</span>
+              <span>Português (nativo), inglês intermediário-avançado</span>
             </div>
           </fieldset>
         </article>
@@ -109,34 +106,17 @@ export default function AboutMe() {
           hidden={activeTab !== 'hardware'}
           aria-labelledby="tab-trigger-hardware"
         >
-          <fieldset>
-            <legend>Avalara (12/2024 – 05/2026)</legend>
-            <p style={{ fontSize: 11, marginBottom: 6 }}>Estágio em Engenharia de Software — Remoto · Concluído</p>
-            <ul style={{ fontSize: 11, margin: 0, paddingLeft: 16, lineHeight: 1.6 }}>
-              <li>Sistemas em produção: correção de bugs críticos e melhorias contínuas</li>
-              <li>APIs REST para integração com serviços externos</li>
-              <li>Interfaces web com Angular e JavaScript</li>
-              <li>Testes unitários, Docker e acompanhamento das entregas no Jira</li>
-            </ul>
-          </fieldset>
-          <fieldset style={{ marginTop: 8 }}>
-            <legend>Oobj (07/2024 – 12/2024)</legend>
-            <p style={{ fontSize: 11, marginBottom: 6 }}>Estágio em Engenharia de Software — Remoto · Concluído</p>
-            <ul style={{ fontSize: 11, margin: 0, paddingLeft: 16, lineHeight: 1.6 }}>
-              <li>Sistemas fiscais (NFe, NFCe, CT-e e MDFe) e consumo de APIs REST</li>
-              <li>Correção de bugs e análise de falhas em produção</li>
-              <li>Queries em PostgreSQL e Oracle, com uso de Docker</li>
-            </ul>
-          </fieldset>
-          <fieldset style={{ marginTop: 8 }}>
-            <legend>SIGEP (01/2024 – 07/2024)</legend>
-            <p style={{ fontSize: 11, marginBottom: 6 }}>Estágio em Infraestrutura de TI — Presencial · Concluído</p>
-            <ul style={{ fontSize: 11, margin: 0, paddingLeft: 16, lineHeight: 1.6 }}>
-              <li>Suporte em servidores e redes</li>
-              <li>Backup e manutenção de banco de dados</li>
-              <li>Monitoramento de segurança</li>
-            </ul>
-          </fieldset>
+          {experience.map((job, i) => (
+            <fieldset key={job.company} style={i > 0 ? { marginTop: 8 } : undefined}>
+              <legend>{job.company} ({period(job)})</legend>
+              <p style={{ fontSize: 11, marginBottom: 6 }}>
+                {job.role} · {job.place}{job.note ? ` · ${job.note}` : ''}
+              </p>
+              <ul style={{ fontSize: 11, margin: 0, paddingLeft: 16, lineHeight: 1.6 }}>
+                {job.items.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </fieldset>
+          ))}
         </article>
         <article
           role="tabpanel"
@@ -148,31 +128,33 @@ export default function AboutMe() {
             <legend>Formação Acadêmica</legend>
             <div className="field-row" style={{ marginBottom: 4 }}>
               <label style={{ width: 90, fontSize: 11 }}>Curso:</label>
-              <span style={{ fontSize: 11 }}>Engenharia de Software</span>
+              <span style={{ fontSize: 11 }}>{education.degree}</span>
             </div>
             <div className="field-row" style={{ marginBottom: 4 }}>
               <label style={{ width: 90, fontSize: 11 }}>Instituição:</label>
-              <span style={{ fontSize: 11 }}>Faculdade Alfredo Nasser</span>
+              <span style={{ fontSize: 11 }}>{education.school}</span>
             </div>
             <div className="field-row">
               <label style={{ width: 90, fontSize: 11 }}>Período:</label>
-              <span style={{ fontSize: 11 }}>2023 — dez/2026 (presencial, noturno)</span>
+              <span style={{ fontSize: 11 }}>{education.period} (concluído)</span>
+            </div>
+            <div className="field-row" style={{ marginTop: 4 }}>
+              <label style={{ width: 90, fontSize: 11 }}>Inglês:</label>
+              <span style={{ fontSize: 11 }}>{english.level.replace('Inglês ', '')}, {english.school}</span>
             </div>
           </fieldset>
           <fieldset style={{ marginTop: 8 }}>
             <legend>Certificações</legend>
             <ul style={{ fontSize: 11, margin: 0, paddingLeft: 16, lineHeight: 1.6 }}>
-              <li>Java — Fundamentos, java.io, Java e JDBC</li>
-              <li>Git — Controle de Versão</li>
-              <li>Lógica de Programação</li>
+              {certifications.map((c) => <li key={c}>{c}</li>)}
             </ul>
           </fieldset>
           <fieldset style={{ marginTop: 8 }}>
             <legend>Destaques</legend>
             <ul style={{ fontSize: 11, margin: 0, paddingLeft: 16, lineHeight: 1.6 }}>
-              <li>Portfólio Madu — React, Context API, custom hooks e CSS Modules</li>
-              <li>APIs REST em Java (Spring Boot) e em TypeScript (Node.js, PostgreSQL)</li>
-              <li>Atuação em produção: bugs críticos, integrações e interfaces em Angular</li>
+              <li>Sistemas fiscais que processam milhões de documentos por dia (Java e Spring Boot)</li>
+              <li>Compensa: dois serviços em Java conversando por RabbitMQ, com painel em Angular</li>
+              <li>Ivalid (TCC): plataforma contra o desperdício de alimentos, com 120 testes automatizados</li>
             </ul>
           </fieldset>
           <fieldset style={{ marginTop: 8 }}>

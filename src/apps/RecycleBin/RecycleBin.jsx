@@ -1,4 +1,4 @@
-import { useRecycleBinState } from '../../context/RecycleBinContext';
+import { useRecycleBinState } from '../../context/useRecycleBinState';
 import styles from './RecycleBin.module.css';
 
 export default function RecycleBin() {

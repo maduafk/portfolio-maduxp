@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState } from 'react';
 import styles from './Minesweeper.module.css';
 
 const ROWS = 9;
@@ -40,22 +40,22 @@ function cloneBoard(board) {
   return board.map(row => row.map(cell => ({ ...cell })));
 }
 
+function reveal(b, r, c) {
+  if (r < 0 || r >= ROWS || c < 0 || c >= COLS) return;
+  if (b[r][c].revealed || b[r][c].flagged) return;
+  b[r][c].revealed = true;
+  if (b[r][c].count === 0 && !b[r][c].mine) {
+    for (let dr = -1; dr <= 1; dr++)
+      for (let dc = -1; dc <= 1; dc++)
+        reveal(b, r + dr, c + dc);
+  }
+}
+
 export default function Minesweeper() {
   const [board, setBoard] = useState(() => createBoard());
   const [gameOver, setGameOver] = useState(false);
   const [won, setWon] = useState(false);
   const [face, setFace] = useState('🙂');
-
-  const reveal = useCallback((b, r, c) => {
-    if (r < 0 || r >= ROWS || c < 0 || c >= COLS) return;
-    if (b[r][c].revealed || b[r][c].flagged) return;
-    b[r][c].revealed = true;
-    if (b[r][c].count === 0 && !b[r][c].mine) {
-      for (let dr = -1; dr <= 1; dr++)
-        for (let dc = -1; dc <= 1; dc++)
-          reveal(b, r + dr, c + dc);
-    }
-  }, []);
 
   const handleClick = (r, c) => {
     if (gameOver || won) return;

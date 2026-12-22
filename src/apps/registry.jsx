@@ -20,52 +20,22 @@ import Terminal from './Terminal/Terminal';
 import RecycleBin from './RecycleBin/RecycleBin';
 import Doom from './Doom/Doom';
 
-const ChromeIcon = () => (
-  <img src="/assets/chrome.png" alt="Chrome" width="32" height="32" style={{ objectFit: 'contain' }} draggable={false} />
-);
-
-const MSNIcon = () => (
-  <img src="/assets/msn-logo.png" alt="MSN" width="32" height="32" style={{ objectFit: 'contain' }} draggable={false} />
-);
-
-const pngIcon = {
-  width: 32,
-  height: 32,
-  objectFit: 'contain',
-};
-
-function AppIcon({ src, alt }) {
-  return <img src={src} alt={alt} width={32} height={32} draggable={false} style={pngIcon} />;
-}
-
-const MediaPlayerIcon = () => <AppIcon src="/assets/media-player.png" alt="Windows Media Player" />;
-const CalculatorIcon = () => <AppIcon src="/assets/calculator.png" alt="Calculadora" />;
-const MinesweeperIcon = () => <AppIcon src="/assets/minesweeper.png" alt="Campo Minado" />;
-const LimeWireIcon = () => <AppIcon src="/assets/limewire.png" alt="LimeWire" />;
-const WordPadIcon = () => <AppIcon src="/assets/wordpad.png" alt="WordPad" />;
-
-const ExplorerIcon = () => (
-  <img src="/assets/win-explorer.png" alt="Explorer" width="32" height="32" style={{ objectFit: 'contain', transform: 'scale(1.4)' }} draggable={false} />
-);
-
-const NotepadIcon = () => (
-  <img src="/assets/bloco de notas.png" alt="Bloco de Notas" width="32" height="32" style={{ objectFit: 'contain' }} draggable={false} />
-);
-
-const PaintIcon = () => (
-  <img src="/assets/pant-icon.png" alt="Paint" width="32" height="32" style={{ objectFit: 'contain' }} draggable={false} />
-);
-
-const ControlPanelIcon = () => (
-  <img src="/assets/painel-controle.png" alt="Painel de Controle" width="32" height="32" style={{ objectFit: 'contain' }} draggable={false} />
-);
-
-const RecycleBinIcon = () => (
-  <img src="/assets/recycle-bin.png" alt="Lixeira" width="32" height="32" style={{ objectFit: 'contain' }} draggable={false} />
-);
-
-const DoomIcon = () => <AppIcon src="/assets/doom.png" alt="DOOM" />;
-const VirusBatIcon = () => <AppIcon src="/assets/setup.png" alt="Instalador do Minecraft" />;
+import {
+  ChromeIcon,
+  MSNIcon,
+  MediaPlayerIcon,
+  CalculatorIcon,
+  MinesweeperIcon,
+  LimeWireIcon,
+  WordPadIcon,
+  ExplorerIcon,
+  NotepadIcon,
+  PaintIcon,
+  ControlPanelIcon,
+  RecycleBinIcon,
+  DoomIcon,
+  VirusBatIcon,
+} from './appIcons';
 
 export const appRegistry = [
   {

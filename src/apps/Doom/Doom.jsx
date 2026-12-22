@@ -37,7 +37,6 @@ function loadJsDos() {
 export default function Doom() {
   const playerRef = useRef(null);
   const [status, setStatus] = useState('Carregando DOOM...');
-  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const el = playerRef.current;
@@ -59,7 +58,6 @@ export default function Doom() {
       })
       .catch(() => {
         if (!cancelled) {
-          setFailed(true);
           setStatus('Não consegui carregar o DOOM. Confere a internet e abre de novo.');
         }
       });

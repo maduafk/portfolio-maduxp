@@ -38,7 +38,9 @@ export default function MSNNotification({ onOpenMSN }) {
   const [exiting, setExiting] = useState(false);
   const timersRef = useRef({ schedule: null, dismiss: null, exit: null });
   const onOpenMSNRef = useRef(onOpenMSN);
-  onOpenMSNRef.current = onOpenMSN;
+  useEffect(() => {
+    onOpenMSNRef.current = onOpenMSN;
+  }, [onOpenMSN]);
 
   const clearTimers = useCallback(() => {
     const { schedule, dismiss, exit } = timersRef.current;
@@ -83,7 +85,9 @@ export default function MSNNotification({ onOpenMSN }) {
     }, randomDelayMs());
   }, [showNotification]);
 
-  scheduleNextRef.current = scheduleNext;
+  useEffect(() => {
+    scheduleNextRef.current = scheduleNext;
+  }, [scheduleNext]);
 
   useEffect(() => {
     timersRef.current.schedule = setTimeout(() => {

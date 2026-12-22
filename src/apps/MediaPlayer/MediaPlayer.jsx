@@ -21,6 +21,12 @@ export default function MediaPlayer() {
 
   const currentTrack = currentIdx >= 0 ? tracks[currentIdx] : null;
 
+  // A troca de faixa só toca sozinha se já estava tocando; pausar não deve recarregar a faixa.
+  const isPlayingRef = useRef(isPlaying);
+  useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
+
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -49,7 +55,7 @@ export default function MediaPlayer() {
     const audio = audioRef.current;
     if (!audio || currentIdx < 0) return;
     audio.src = tracks[currentIdx].file;
-    if (isPlaying) audio.play().catch(() => {});
+    if (isPlayingRef.current) audio.play().catch(() => {});
   }, [currentIdx, tracks]);
 
   useEffect(() => {

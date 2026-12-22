@@ -1,6 +1,5 @@
-import { createContext, useContext, useState, useCallback } from 'react';
-
-const WindowManagerContext = createContext(null);
+import { useState, useCallback } from 'react';
+import { WindowManagerContext } from './useWindowManager';
 
 const DEFAULT_WINDOW_SIZE = { width: 600, height: 450 };
 
@@ -96,12 +95,4 @@ export function WindowManagerProvider({ children }) {
       {children}
     </WindowManagerContext.Provider>
   );
-}
-
-export function useWindowManager() {
-  const context = useContext(WindowManagerContext);
-  if (!context) {
-    throw new Error('useWindowManager must be used within WindowManagerProvider');
-  }
-  return context;
 }

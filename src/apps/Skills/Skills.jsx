@@ -1,64 +1,6 @@
 import { useState } from 'react';
 import styles from './Skills.module.css';
-
-const skillCategories = [
-  {
-    category: 'Backend',
-    icon: '⚙️',
-    skills: [
-      { name: 'Java', level: 65 },
-      { name: 'Spring Boot', level: 55 },
-      { name: 'APIs REST', level: 65 },
-      { name: 'Node.js', level: 55 },
-      { name: 'TypeScript', level: 40 },
-    ],
-  },
-  {
-    category: 'Frontend',
-    icon: '🖥️',
-    skills: [
-      { name: 'JavaScript', level: 55 },
-      { name: 'Angular', level: 50 },
-      { name: 'React', level: 50 },
-      { name: 'HTML/CSS', level: 65 },
-    ],
-  },
-  {
-    category: 'Banco de Dados',
-    icon: '🗄️',
-    skills: [
-      { name: 'SQL', level: 60 },
-      { name: 'PostgreSQL', level: 55 },
-      { name: 'Oracle', level: 45 },
-    ],
-  },
-  {
-    category: 'DevOps & Cloud',
-    icon: '☁️',
-    skills: [
-      { name: 'Git', level: 70 },
-      { name: 'Docker', level: 45 },
-      { name: 'Jira', level: 50 },
-      { name: 'JUnit / SonarQube', level: 45 },
-    ],
-  },
-  {
-    category: 'Ferramentas IA',
-    icon: '🤖',
-    skills: [
-      { name: 'Cursor', level: 70 },
-    ],
-  },
-  {
-    category: 'Outros',
-    icon: '📦',
-    skills: [
-      { name: 'JMS / ActiveMQ', level: 40 },
-      { name: 'Kotlin / Android', level: 30 },
-      { name: 'Inglês (int-avanç.)', level: 60 },
-    ],
-  },
-];
+import { skillCategories } from '../../data/skills';
 
 export default function Skills() {
   const [selectedCategory, setSelectedCategory] = useState(null);

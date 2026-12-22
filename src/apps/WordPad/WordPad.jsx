@@ -1,94 +1,54 @@
 import { useRef, useMemo, useState, useLayoutEffect } from 'react';
 import styles from './WordPad.module.css';
+import { profile, experience, projects, techSummary, education, english, period } from '../../data/resume';
 
 function buildInitialCvHtml(s) {
+  const jobs = experience.map((job) => `
+  <div class="${s.cvEntry}">
+    <strong>${job.company}</strong>${job.note ? ` (${job.note})` : ''} <span class="${s.cvDate}">${period(job)}</span>
+    <p class="${s.cvRole}">${job.role} · ${job.place}</p>
+    <ul>${job.items.map((item) => `<li>${item}</li>`).join('')}</ul>
+  </div>`).join('');
+
+  const work = projects.map((p) => `
+  <div class="${s.cvEntry}">
+    <strong>${p.name}</strong>${p.note ? ` (${p.note})` : ''} <span class="${s.cvDate}">${p.link ?? ''}</span>
+    <p>${p.text} <em>${p.stack}.</em></p>
+  </div>`).join('');
+
   return `
 <div class="${s.cvHeader}">
-  <h1>Maria Eduarda Silva Viana</h1>
-  <p>Engenheira de Software Júnior · Goiânia - GO</p>
-  <p>softwaremadu@gmail.com · (62) 99240-7797</p>
-  <p>maduviana.com.br · github.com/maduafk · linkedin.com/in/madu-viana</p>
+  <h1>${profile.name}</h1>
+  <p>${profile.role} | ${profile.headline}</p>
+  <p>${profile.city} · ${profile.phone} · ${profile.email}</p>
+  <p>${profile.linkedin} · ${profile.github} · ${profile.site}</p>
 </div>
 
 <div class="${s.cvSection}">
-  <h2>Perfil</h2>
-  <p>Engenheira de Software Júnior com experiência em sistemas em produção, APIs REST, correção de bugs e bancos de dados relacionais. Java e Spring Boot aplicados em projetos, testes unitários, Docker e integração de serviços. Busco uma vaga júnior.</p>
+  <h2>Resumo</h2>
+  <p>${profile.summary}</p>
 </div>
 
 <div class="${s.cvSection}">
-  <h2>Formação Acadêmica</h2>
-  <div class="${s.cvEntry}">
-    <strong>Engenharia de Software</strong> <span class="${s.cvDate}">2023 – dez/2026</span>
-    <p>Faculdade Alfredo Nasser — Goiânia, GO. Presencial, período noturno.</p>
-  </div>
+  <h2>Experiência Profissional</h2>${jobs}
 </div>
 
 <div class="${s.cvSection}">
-  <h2>Experiência Profissional</h2>
-  <div class="${s.cvEntry}">
-    <strong>Avalara</strong> <span class="${s.cvDate}">Dez/2024 – Mai/2026</span>
-    <p class="${s.cvRole}">Estagiária de Engenharia de Software — Remoto (concluído)</p>
-    <ul>
-      <li>Atuação em sistemas em produção, com correção de bugs críticos e melhorias contínuas</li>
-      <li>Desenvolvimento e evolução de APIs REST para integração com serviços externos</li>
-      <li>Interfaces web com Angular e JavaScript</li>
-      <li>Testes unitários, Docker e acompanhamento de tarefas no Jira</li>
-    </ul>
-  </div>
-  <div class="${s.cvEntry}">
-    <strong>Oobj</strong> <span class="${s.cvDate}">Jul/2024 – Dez/2024</span>
-    <p class="${s.cvRole}">Estagiária de Engenharia de Software — Remoto (concluído)</p>
-    <ul>
-      <li>Desenvolvimento e manutenção de sistemas fiscais (NFe, NFCe, CT-e e MDFe)</li>
-      <li>Implementação e consumo de APIs REST</li>
-      <li>Correção de bugs e análise de falhas em produção</li>
-      <li>Escrita e otimização de queries em PostgreSQL e Oracle, com uso de Docker</li>
-    </ul>
-  </div>
-  <div class="${s.cvEntry}">
-    <strong>SIGEP — Sistema Integrado de Gestão Pública</strong> <span class="${s.cvDate}">Jan/2024 – Jul/2024</span>
-    <p class="${s.cvRole}">Estagiária de Infraestrutura de TI — Presencial (concluído)</p>
-    <ul>
-      <li>Suporte em servidores e redes</li>
-      <li>Backup e manutenção de banco de dados</li>
-      <li>Monitoramento de segurança</li>
-    </ul>
-  </div>
+  <h2>Competências Técnicas</h2>
+  ${techSummary.map((t) => `<p><strong>${t.label}:</strong> ${t.items}</p>`).join('\n  ')}
 </div>
 
 <div class="${s.cvSection}">
-  <h2>Projetos</h2>
-  <div class="${s.cvEntry}">
-    <strong>Portfólio Interativo</strong> <span class="${s.cvDate}">maduviana.com.br</span>
-    <p>Inspirado no Windows XP, com componentes, Context API e custom hooks. React, JavaScript, Vite e CSS Modules.</p>
-  </div>
-  <div class="${s.cvEntry}">
-    <strong>API REST — Java</strong> <span class="${s.cvDate}">Acadêmico</span>
-    <p>API RESTful com autenticação, CRUD completo e banco de dados. Java, Spring Boot e SQL.</p>
-  </div>
-  <div class="${s.cvEntry}">
-    <strong>API — TypeScript</strong> <span class="${s.cvDate}">Acadêmico</span>
-    <p>Backend com Node.js e TypeScript. Rotas, validações, controllers e persistência em PostgreSQL.</p>
-  </div>
+  <h2>Projetos</h2>${work}
 </div>
 
 <div class="${s.cvSection}">
-  <h2>Habilidades Técnicas</h2>
-  <p><strong>Java e backend:</strong> Java, Spring Boot, APIs REST, JUnit</p>
-  <p><strong>Integração:</strong> Node.js, TypeScript, JMS, ActiveMQ</p>
-  <p><strong>Banco de dados:</strong> PostgreSQL, Oracle, SQL</p>
-  <p><strong>Frontend:</strong> Angular, React, JavaScript</p>
-  <p><strong>Ferramentas:</strong> Git, Docker, Jira, SonarQube</p>
-  <p><strong>Idiomas:</strong> Inglês intermediário-avançado (leitura técnica e comunicação)</p>
-</div>
-
-<div class="${s.cvSection}">
-  <h2>Certificações</h2>
-  <ul>
-    <li>Java — Fundamentos, java.io, Java e JDBC</li>
-    <li>Git — Controle de Versão</li>
-    <li>Lógica de Programação</li>
-  </ul>
+  <h2>Formação e Idiomas</h2>
+  <div class="${s.cvEntry}">
+    <strong>${education.degree}</strong> <span class="${s.cvDate}">${education.period}</span>
+    <p>${education.school}</p>
+  </div>
+  <p><strong>Inglês:</strong> ${english.level.replace('Inglês ', '')} · ${english.school}</p>
 </div>
 `.trim();
 }

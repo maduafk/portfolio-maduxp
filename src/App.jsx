@@ -1,14 +1,39 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
-import { WindowManagerProvider } from './hooks/useWindowManager';
+import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
+import { WindowManagerProvider } from './hooks/WindowManagerProvider';
 import BiosScreen from './components/BiosScreen/BiosScreen';
 import BootScreen from './components/BootScreen/BootScreen';
 import LoginScreen from './components/LoginScreen/LoginScreen';
 import Desktop from './components/Desktop/Desktop';
 import ShutdownScreen from './components/ShutdownScreen/ShutdownScreen';
 import { BSOD } from './components/ShutdownScreen/ShutdownScreen';
-import MobileWarning from './components/MobileWarning/MobileWarning';
+import { ModeChooser, RotateNotice } from './components/MobileGate/MobileGate';
+import useHandheld from './hooks/useHandheld';
+
+const RetroPhone = lazy(() => import('./components/RetroPhone/RetroPhone'));
 
 export default function App() {
+  const { handheld, portrait } = useHandheld();
+  const [mode, setMode] = useState(null);
+
+  if (!handheld) return <XpSystem />;
+  if (mode === null) return <ModeChooser onChoose={setMode} />;
+  if (mode === 'phone') {
+    return (
+      <Suspense fallback={<div style={{ position: 'fixed', inset: 0, background: '#101218' }} />}>
+        <RetroPhone onOpenXp={() => setMode('xp')} />
+      </Suspense>
+    );
+  }
+
+  return (
+    <>
+      {portrait && <RotateNotice onBack={() => setMode('phone')} />}
+      <XpSystem />
+    </>
+  );
+}
+
+function XpSystem() {
   const [screen, setScreen] = useState('bios');
   const startupAudioRef = useRef(null);
 
@@ -57,12 +82,7 @@ export default function App() {
     }
   };
 
-  return (
-    <>
-      <MobileWarning />
-      {renderScreen()}
-    </>
-  );
+  return renderScreen();
 }
 
 function BootScreenTimed({ onComplete }) {

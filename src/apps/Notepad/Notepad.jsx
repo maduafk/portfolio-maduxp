@@ -11,25 +11,28 @@ o que tinha dentro. Foi assim que consertei meu Xbox 360
 sozinha e até hoje ele funciona (tenho apego emocional nele).
 
 Depois do ensino médio eu sabia que queria algo de tecnologia
-e surgiu a oportunidade de fazer Engenharia de Software na
-Faculdade Alfredo Nasser. Com o apoio do meu melhor amigo
-(meu pai) decidi fazer o curso e me apaixonei de cara.
+e surgiu a oportunidade de fazer Engenharia de Software no
+Centro Universitário Alfredo Nasser (UNIFAN). Com o apoio do
+meu melhor amigo (meu pai) decidi fazer o curso e me apaixonei
+de cara.
 
 Comecei no Java e logo no segundo semestre já tava doida
 querendo estágio. Fiz um de infra que me ensinou muito sobre
 redes antes mesmo de ter a disciplina na faculdade.
 
-6 meses depois passei no processo seletivo da OObj, uma empresa
+6 meses depois passei no processo seletivo da OOBJ, uma empresa
 de gestão fiscal. Fiquei de julho a dezembro de 2024, em sistemas
-de NFe, APIs REST e banco de dados.
+de NF-e, APIs REST e banco de dados.
 
 A empresa foi comprada pela Avalara e eu continuei o estágio lá,
 de dezembro de 2024 até maio de 2026. Foi onde eu mais evoluí:
-Java, APIs, interfaces com Angular, Docker, Jira, testes e inglês
-no dia a dia.
+Java e Spring Boot em microsserviços que processam milhões de
+documentos fiscais por dia, Angular, Kafka, RabbitMQ, Docker,
+testes e inglês no dia a dia.
 
-O estágio acabou em maio de 2026. Agora to procurando uma vaga
-júnior. Me sinto preparada pra essa próxima etapa!
+Me formei em 2026 e o estágio acabou em maio. Agora to procurando
+minha próxima vaga, com disponibilidade imediata. Me sinto
+preparada pra essa próxima etapa!
 
 === Por que Windows XP? ===
 
@@ -77,6 +80,26 @@ const dropdownItemStyle = {
   cursor: 'pointer',
   whiteSpace: 'nowrap',
 };
+
+function menuItemHover(e, on) {
+  e.currentTarget.style.background = on ? '#316AC5' : 'transparent';
+  e.currentTarget.style.color = on ? '#FFF' : '#000';
+}
+
+function DropdownItem({ children, onClick }) {
+  return (
+    <div
+      role="menuitem"
+      style={dropdownItemStyle}
+      onMouseDown={(e) => e.preventDefault()}
+      onClick={onClick}
+      onMouseEnter={(e) => menuItemHover(e, true)}
+      onMouseLeave={(e) => menuItemHover(e, false)}
+    >
+      {children}
+    </div>
+  );
+}
 
 export default function Notepad({ initialText }) {
   const [text, setText] = useState(initialText ?? defaultText);
@@ -159,24 +182,6 @@ export default function Notepad({ initialText }) {
       'Bloco de Notas\n\nUm editor de texto simples do tema Windows XP deste portfólio.\nCriado com React.'
     );
   };
-
-  const menuItemHover = (e, on) => {
-    e.currentTarget.style.background = on ? '#316AC5' : 'transparent';
-    e.currentTarget.style.color = on ? '#FFF' : '#000';
-  };
-
-  const DropdownItem = ({ children, onClick }) => (
-    <div
-      role="menuitem"
-      style={dropdownItemStyle}
-      onMouseDown={(e) => e.preventDefault()}
-      onClick={onClick}
-      onMouseEnter={(e) => menuItemHover(e, true)}
-      onMouseLeave={(e) => menuItemHover(e, false)}
-    >
-      {children}
-    </div>
-  );
 
   return (
     <div className={styles.container}>

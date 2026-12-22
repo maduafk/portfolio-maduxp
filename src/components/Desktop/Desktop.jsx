@@ -70,7 +70,7 @@ export default function Desktop({ onShutdown, onBsod }) {
     computeInitialIconPositions(desktopApps)
   );
   const [deletedItems, setDeletedItems] = useState([]);
-  const [virusStep, setVirusStep] = useState(-1);
+  const virusStepRef = useRef(-1);
   const [virusDialogs, setVirusDialogs] = useState([]);
   const [glitch, setGlitch] = useState(false);
   const virusTimer = useRef(null);
@@ -92,37 +92,38 @@ export default function Desktop({ onShutdown, onBsod }) {
   }, []);
 
   const startVirus = useCallback(() => {
-    setVirusStep(0);
+    virusStepRef.current = 0;
     setVirusDialogs([{ ...virusMessages[0], id: 0, x: 120, y: 80 }]);
     playErrorSound();
   }, [playErrorSound]);
 
+  // O passo da cascata fica num ref: ele não aparece na tela e assim
+  // os efeitos (som, janelas, timer) não rodam dentro de um setState.
   const handleVirusOk = useCallback(() => {
-    setVirusStep((prev) => {
-      const next = prev + 1;
-      if (next < virusMessages.length) {
-        setVirusDialogs((d) => [
-          ...d,
-          {
-            ...virusMessages[next],
-            id: next,
-            x: 120 + next * 30 + Math.random() * 40,
-            y: 80 + next * 25 + Math.random() * 30,
-          },
-        ]);
-        playErrorSound();
-        return next;
-      }
-      setGlitch(true);
-      virusTimer.current = setTimeout(() => {
-        setGlitch(false);
-        setVirusDialogs([]);
-        setVirusStep(-1);
-        onBsod?.();
-      }, 2000);
-      return next;
-    });
-  }, [onBsod]);
+    const next = virusStepRef.current + 1;
+    virusStepRef.current = next;
+    if (next < virusMessages.length) {
+      setVirusDialogs((d) => [
+        ...d,
+        {
+          ...virusMessages[next],
+          id: next,
+          x: 120 + next * 30 + Math.random() * 40,
+          y: 80 + next * 25 + Math.random() * 30,
+        },
+      ]);
+      playErrorSound();
+      return;
+    }
+    if (next > virusMessages.length) return;
+    setGlitch(true);
+    virusTimer.current = setTimeout(() => {
+      setGlitch(false);
+      setVirusDialogs([]);
+      virusStepRef.current = -1;
+      onBsod?.();
+    }, 2000);
+  }, [onBsod, playErrorSound]);
 
   useEffect(() => {
     return () => { if (virusTimer.current) clearTimeout(virusTimer.current); };
@@ -133,12 +134,16 @@ export default function Desktop({ onShutdown, onBsod }) {
     return () => clearTimeout(timer);
   }, []);
 
+  // Abre o README uma vez ao entrar no desktop.
+  const openedReadme = useRef(false);
   useEffect(() => {
+    if (openedReadme.current) return;
+    openedReadme.current = true;
     const notepadApp = appRegistry.find(a => a.id === 'notepad');
     if (notepadApp) {
       openWindow(notepadApp.id, notepadApp.title, notepadApp.icon, notepadApp.component, notepadApp.defaultSize);
     }
-  }, []);
+  }, [openWindow]);
 
   const handleIconDrag = useCallback((appId, x, y) => {
     setIconPositions((prev) => ({

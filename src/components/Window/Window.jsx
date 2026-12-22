@@ -2,14 +2,14 @@ import { useRef, useCallback, useEffect, useState } from 'react';
 import { useWindowManager } from '../../hooks/useWindowManager';
 import styles from './Window.module.css';
 
-export default function Window({ id, title, icon, children, zIndex, position, size, minimized, maximized }) {
+export default function Window({ id, title, children, zIndex, position, size, minimized, maximized }) {
   const { closeWindow, minimizeWindow, maximizeWindow, focusWindow, updateWindowPosition } = useWindowManager();
   const windowRef = useRef(null);
   const dragRef = useRef({ dragging: false, startX: 0, startY: 0, startPosX: 0, startPosY: 0 });
   const [isClosing, setIsClosing] = useState(false);
   const [isOpening, setIsOpening] = useState(true);
   const [playMinimize, setPlayMinimize] = useState(false);
-  const prevMinimizedRef = useRef(false);
+  const [prevMinimized, setPrevMinimized] = useState(false);
   const TASKBAR_HEIGHT = 36;
 
   useEffect(() => {
@@ -17,16 +17,17 @@ export default function Window({ id, title, icon, children, zIndex, position, si
     return () => clearTimeout(timer);
   }, []);
 
+  // Toca a animação quando a janela acaba de ser minimizada.
+  if (minimized !== prevMinimized) {
+    setPrevMinimized(minimized);
+    if (minimized) setPlayMinimize(true);
+  }
+
   useEffect(() => {
-    let cleanup;
-    if (minimized && !prevMinimizedRef.current) {
-      setPlayMinimize(true);
-      const t = setTimeout(() => setPlayMinimize(false), 200);
-      cleanup = () => clearTimeout(t);
-    }
-    prevMinimizedRef.current = minimized;
-    return cleanup;
-  }, [minimized]);
+    if (!playMinimize) return undefined;
+    const t = setTimeout(() => setPlayMinimize(false), 200);
+    return () => clearTimeout(t);
+  }, [playMinimize]);
 
   const handleMouseDown = useCallback((e) => {
     if (maximized) return;

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import styles from './BiosScreen.module.css';
 
 const LINES = [
@@ -29,23 +29,22 @@ const LINES = [
 export default function BiosScreen({ onComplete }) {
   const [visibleLines, setVisibleLines] = useState([]);
   const [showLogo, setShowLogo] = useState(false);
-  const timeoutsRef = useRef([]);
-
   useEffect(() => {
+    const timeouts = [];
     const t0 = setTimeout(() => setShowLogo(true), 100);
-    timeoutsRef.current.push(t0);
+    timeouts.push(t0);
 
     LINES.forEach((line) => {
       const t = setTimeout(() => {
         setVisibleLines(prev => [...prev, line]);
       }, line.delay);
-      timeoutsRef.current.push(t);
+      timeouts.push(t);
     });
 
     const done = setTimeout(() => onComplete(), 3200);
-    timeoutsRef.current.push(done);
+    timeouts.push(done);
 
-    return () => timeoutsRef.current.forEach(clearTimeout);
+    return () => timeouts.forEach(clearTimeout);
   }, [onComplete]);
 
   const renderLine = (line, i) => {

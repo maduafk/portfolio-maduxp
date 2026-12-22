@@ -1,6 +1,4 @@
-import { createContext, useContext } from 'react';
-
-const RecycleBinContext = createContext(null);
+import { RecycleBinContext } from './useRecycleBinState';
 
 export function RecycleBinProvider({ children, value }) {
   return (
@@ -8,12 +6,4 @@ export function RecycleBinProvider({ children, value }) {
       {children}
     </RecycleBinContext.Provider>
   );
-}
-
-export function useRecycleBinState() {
-  const ctx = useContext(RecycleBinContext);
-  if (!ctx) {
-    throw new Error('useRecycleBinState must be used within RecycleBinProvider');
-  }
-  return ctx;
 }

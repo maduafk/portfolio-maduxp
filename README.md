@@ -27,7 +27,25 @@ Portfolio pessoal com tema de Windows XP. Não é só um site com visual retrô:
 
 O Windows XP foi onde eu comecei a mexer com tecnologia, do Paint ao Prompt de Comando. Transformar isso num portfolio foi a forma que eu escolhi de mostrar de onde eu vim.
 
-No celular aparece um aviso. A experiência foi feita para computador. Quem quiser tentar no telefone precisa deixar a tela deitada de verdade.
+No celular, uma tela explica que a experiência original é o Windows XP e deixa escolher: seguir no XP (com a tela deitada) ou abrir uma versão de celular antigo, feita para o toque. Dá para trocar depois pelos dois lados.
+
+---
+
+## O celular antigo
+
+Um celular de flip inventado (sem marca de verdade). Ele aparece fechado, com relógio no visor de fora, LED de mensagem e chaveirinho. Um toque abre a tampa em 3D e liga o visor verde de cristal líquido:
+
+- Uma mensagem de boas-vindas na primeira vez que abre
+- Quatro capinhas (azul, rosa, prata e preta), trocadas pela tecla `*` ou pelo menu
+- A tecla vermelha na tela inicial fecha o flip
+
+- Menu com Sobre mim, Experiência, Habilidades, Projetos e Contato
+- Contato que liga, abre o WhatsApp, o e-mail, o LinkedIn e o GitHub
+- Cobrinha jogável, com recorde salvo no aparelho
+- Atalho para o Windows XP no menu e embaixo do aparelho
+- Bipe nas teclas (`#` liga e desliga) e vibração curta onde o navegador deixa
+
+Funciona com as teclas da tela, tocando direto nos itens ou pelo teclado do computador. Para ver no PC, abra o site com `?celular` no fim do endereço.
 
 ---
 
@@ -80,6 +98,8 @@ O sistema roda no navegador: BIOS → carregamento → login → desktop → des
 src/
 ├── apps/           → cada programa do desktop
 ├── components/     → desktop, barra, menu iniciar, janela, BIOS, boot
+├── components/RetroPhone/ → a versão de celular antigo
+├── data/           → currículo e habilidades, lidos pelo XP e pelo celular
 ├── context/        → estado compartilhado
 └── hooks/          → gerenciador de janelas
 ```
