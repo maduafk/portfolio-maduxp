@@ -5,14 +5,16 @@
   --lcd: #bfcf9b;
 
   /* capinha azul (padrão), puxada para o azul do Windows XP */
-  --shell-1: #9cc4ff;
-  --shell-2: #3a6fd8;
-  --shell-3: #173a8f;
-  --face-1: #2d4a8a;
-  --face-2: #142757;
+  --shell-1: #a8c2ea;
+  --shell-2: #4a74c4;
+  --shell-3: #213f86;
+  --face-1: #304a80;
+  --face-2: #172952;
   --shell-ink: rgba(255, 255, 255, 0.85);
   --accent: #2f6fe0;
-  --glow: rgba(70, 130, 255, 0.28);
+  --glow: rgba(70, 130, 255, 0.22);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E");
+  --scratches: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 380' preserveAspectRatio='none'%3E%3Cg stroke='white' stroke-linecap='round' fill='none'%3E%3Cpath d='M40 62 L96 49' stroke-opacity='.4' stroke-width='.8'/%3E%3Cpath d='M212 118 L262 149' stroke-opacity='.32' stroke-width='.7'/%3E%3Cpath d='M58 252 Q92 240 132 263' stroke-opacity='.28' stroke-width='.8'/%3E%3Cpath d='M182 302 L242 293' stroke-opacity='.32' stroke-width='.6'/%3E%3Cpath d='M121 331 L136 362' stroke-opacity='.28' stroke-width='.6'/%3E%3Cpath d='M231 38 L251 69' stroke-opacity='.32' stroke-width='.6'/%3E%3Cpath d='M22 182 L49 201' stroke-opacity='.32' stroke-width='.7'/%3E%3Cpath d='M150 205 L171 199' stroke-opacity='.3' stroke-width='.5'/%3E%3C/g%3E%3Cg stroke='white' stroke-opacity='.4' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M3 122 L3 168'/%3E%3Cpath d='M297 224 L297 258'/%3E%3Cpath d='M104 378 L146 378'/%3E%3Cpath d='M262 362 L280 344'/%3E%3Cpath d='M30 6 L58 3'/%3E%3C/g%3E%3C/svg%3E");
 
   position: fixed;
   inset: 0;
@@ -34,9 +36,9 @@
 }
 
 .stage[data-capa='rosa'] {
-  --shell-1: #ffd0e4;
-  --shell-2: #e56ca6;
-  --shell-3: #962c61;
+  --shell-1: #f4cadc;
+  --shell-2: #d37aa2;
+  --shell-3: #8c3a60;
   --face-1: #8c3a64;
   --face-2: #4f1a37;
   --accent: #d2418a;
@@ -112,7 +114,8 @@
 .lidFront,
 .base {
   background:
-    linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.1) 48%, transparent 60%),
+    var(--grain),
+    linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.06) 48%, transparent 60%),
     linear-gradient(180deg, var(--face-1), var(--face-2));
 }
 
@@ -180,10 +183,12 @@
   padding: 18px 16px;
   border-radius: 14px 14px 40px 40px;
   background:
-    linear-gradient(100deg, transparent 28%, rgba(255, 255, 255, 0.45) 42%, rgba(255, 255, 255, 0.08) 52%, transparent 62%),
+    var(--scratches) 0 0 / 100% 100% no-repeat,
+    var(--grain),
+    linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.16) 44%, rgba(255, 255, 255, 0.03) 54%, transparent 64%),
     linear-gradient(180deg, var(--shell-1) 0%, var(--shell-2) 45%, var(--shell-3) 100%);
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
     inset 3px 0 0 rgba(255, 255, 255, 0.18),
     inset -3px 0 0 rgba(0, 0, 0, 0.18),
     inset 0 -4px 0 rgba(0, 0, 0, 0.3),
@@ -275,29 +280,92 @@
   71%, 100% { opacity: 0.15; }
 }
 
-.backBrand {
-  margin-top: auto;
-  font: bold 12px Tahoma, sans-serif;
-  letter-spacing: 7px;
-  color: var(--shell-ink);
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35), 0 -1px 0 rgba(255, 255, 255, 0.3);
+/* adesivos desenhados à mão, colados meio tortos */
+.sticker {
+  --paper: #fffdf6;
+
+  position: absolute;
+  z-index: 1;
+  display: block;
+  padding: 5px;
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: 0 0 0 2px #fff, 0 2px 3px rgba(0, 0, 0, 0.35);
 }
 
-.sticker {
+.sticker img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.stBorboleta {
+  --paper: #ffe36e;
+  left: 6%;
+  top: 56%;
+  width: 25%;
+  transform: rotate(-13deg);
+}
+
+.stControle {
+  left: 37%;
+  top: 58%;
+  width: 22%;
+  transform: rotate(8deg);
+}
+
+/* ponta descolando */
+.stControle::after {
+  content: '';
   position: absolute;
-  left: 13%;
-  bottom: 24%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  right: -2px;
+  bottom: -2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 0 0 9px 0;
+  background: linear-gradient(135deg, transparent 50%, #dcd8cc 51%, #f6f3ea 80%);
+  box-shadow: -1px -1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.stXbox {
+  --paper: #e6f5dc;
+  right: 5%;
+  top: 61%;
+  width: 33%;
+  transform: rotate(-5deg);
+}
+
+/* etiqueta com o nome, escrita à mão e presa com fita */
+.nameLabel {
+  position: absolute;
+  z-index: 2;
+  left: 15%;
+  bottom: 6%;
+  width: 54%;
+  padding: 4px 8px 2px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 9px, rgba(70, 110, 200, 0.18) 9px 10px),
+    #fffef8;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transform: rotate(-3deg);
+}
+
+.nameLabel img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.nameLabel::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -7px;
   width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 3px solid #fff;
-  background: radial-gradient(circle at 35% 30%, #fff6b0, #ffd23f);
-  color: #e0245e;
-  transform: rotate(-14deg);
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+  height: 13px;
+  transform: translateX(-50%) rotate(4deg);
+  background: rgba(255, 255, 240, 0.55);
+  box-shadow: 0 0 1px rgba(0, 0, 0, 0.2);
 }
 
 /* ----- dobradiça ----- */
@@ -1016,6 +1084,25 @@
   font: bold clamp(14px, 2.5vh, 20px) / 1 Tahoma, sans-serif;
 }
 
+/* as teclas da cobrinha e do menu, gastas de tanto uso */
+.num.worn {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 45%, rgba(110, 95, 75, 0.16), transparent 70%),
+    linear-gradient(180deg, #fbfbf9 0%, #ebeef2 45%, #c9cfda 100%);
+}
+
+.worn .digit {
+  opacity: 0.5;
+}
+
+.worn .letters {
+  opacity: 0.35;
+}
+
+.dOk.worn {
+  color: color-mix(in srgb, var(--shell-ink) 55%, transparent);
+}
+
 .letters {
   min-height: 9px;
   margin-top: 1px;
@@ -1060,4 +1147,23 @@
 
 .xpLink:active {
   background: rgba(255, 255, 255, 0.08);
+}
+
+/* desenho à mão pintado com a tinta do visor */
+.inkDrawing {
+  background: var(--ink);
+  -webkit-mask: var(--drawing) center / contain no-repeat;
+  mask: var(--drawing) center / contain no-repeat;
+}
+
+.boot .bootLogo {
+  --drawing: url('/assets/stickers/madu.png');
+  width: 78%;
+  height: 28%;
+}
+
+.boot .bootSub {
+  --drawing: url('/assets/stickers/hello-world.png');
+  width: 58%;
+  height: 22%;
 }

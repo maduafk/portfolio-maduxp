@@ -61,6 +61,9 @@ const KEYBOARD = {
 
 const FLIP_MS = 650;
 
+// Teclas mais apertadas (menu e cobrinha) aparecem gastas.
+const WORN_KEYS = new Set(['2', '4', '5', '6', '8']);
+
 function readTheme() {
   try {
     const i = THEMES.findIndex((t) => t.id === localStorage.getItem(THEME_KEY));
@@ -329,9 +332,18 @@ export default function RetroPhone({ onOpenXp }) {
                 <span className={`${styles.led} ${unread ? styles.ledBlink : ''}`} />
               </div>
               <OuterDisplay unread={unread} />
-              <div className={styles.backBrand}>MADU</div>
-              <span className={styles.sticker}>
-                <PixelIcon name="heart" size={18} />
+              {/* adesivos desenhados pela Madu */}
+              <span className={`${styles.sticker} ${styles.stBorboleta}`}>
+                <img src="/assets/stickers/borboleta.png" alt="" draggable={false} />
+              </span>
+              <span className={`${styles.sticker} ${styles.stControle}`}>
+                <img src="/assets/stickers/controle.png" alt="" draggable={false} />
+              </span>
+              <span className={`${styles.sticker} ${styles.stXbox}`}>
+                <img src="/assets/stickers/xbox.png" alt="" draggable={false} />
+              </span>
+              <span className={styles.nameLabel}>
+                <img src="/assets/stickers/madu.png" alt="Madu" draggable={false} />
               </span>
             </div>
           </div>
@@ -358,7 +370,7 @@ export default function RetroPhone({ onOpenXp }) {
               <div className={styles.dpad}>
                 <Key k="up" label="Cima" className={`${styles.arrow} ${styles.dUp}`} />
                 <Key k="left" label="Esquerda" className={`${styles.arrow} ${styles.dLeft}`} />
-                <Key k="ok" label="OK" className={styles.dOk}>OK</Key>
+                <Key k="ok" label="OK" className={`${styles.dOk} ${styles.worn}`}>OK</Key>
                 <Key k="right" label="Direita" className={`${styles.arrow} ${styles.dRight}`} />
                 <Key k="down" label="Baixo" className={`${styles.arrow} ${styles.dDown}`} />
               </div>
@@ -370,7 +382,7 @@ export default function RetroPhone({ onOpenXp }) {
 
             <div className={styles.numpad}>
               {NUM_KEYS.map(([k, letters]) => (
-                <Key key={k} k={k} label={k === '#' ? '# liga e desliga o som' : k === '*' ? '* troca a capinha' : k} className={styles.num}>
+                <Key key={k} k={k} label={k === '#' ? '# liga e desliga o som' : k === '*' ? '* troca a capinha' : k} className={`${styles.num} ${WORN_KEYS.has(k) ? styles.worn : ''}`}>
                   <span className={styles.digit}>{k}</span>
                   <span className={styles.letters}>{letters}</span>
                 </Key>

@@ -154,8 +154,8 @@ export function BootScreen({ onDone, soundOn }) {
 
   return (
     <div className={styles.boot}>
-      <div className={styles.bootLogo}>MADU</div>
-      <div className={styles.bootSub}>olá!</div>
+      <div className={`${styles.inkDrawing} ${styles.bootLogo}`} role="img" aria-label="Madu" />
+      <div className={`${styles.inkDrawing} ${styles.bootSub}`} role="img" aria-label="Hello, World!" />
       <div className={styles.bootDots} aria-hidden="true"><i /><i /><i /></div>
     </div>
   );
